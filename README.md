@@ -4,7 +4,7 @@
 
 TokenTrim is an LLM Cost Intelligence Platform by Meterline built for developers, engineering leads, and technical founders managing production LLM API spend. It translates manual workload inputs or plain-English workload descriptions into a deterministic cost breakdown, surfaces task-eligible model downgrades, prompt caching, batch pricing, and routing savings without double-counting, and generates shareable public reports with optional email saving and Meterline consultation handoffs.
 
-> **Current Build Status:** Phase 0 (Repository foundation, strict TypeScript + Next.js App Router scaffold, CI workflow, workload domain validation schema, and initial automated tests).
+> **Current Build Status:** Phase 1 (Original SVG brand mark & favicon, dark/light design token system, responsive sticky navigation, split hero with interactive token cost explorer, 5-lever interactive breakdown, Phase 1 baseline workload starter, transparency & FAQ sections, and 22 automated tests).
 
 ## Live Deployment & Media
 
@@ -60,8 +60,9 @@ Target platform is Vercel (Next.js App Router on Node.js Fluid Compute) paired w
 
 ## Decisions (Engineering Trade-offs)
 
-_To be completed incrementally as core phases ship. Phase 0 establishes the initial foundation trade-offs; final 5 trade-offs will be curated from observed engineering decisions across Phases 0–9:_
+_To be completed incrementally as core phases ship. Phases 0–1 establish the initial foundation trade-offs; final 5 trade-offs will be curated from observed engineering decisions across Phases 0–9:_
 
-1. **Framework-independent `src/domain` module separated from Next.js/React:** Isolating workload schemas and upcoming deterministic financial math in `src/domain/` ensures unit tests run in milliseconds without Next.js runtime coupling and guarantees zero LLM involvement in financial calculations (Phase 0).
+1. **Framework-independent `src/domain` module separated from Next.js/React:** Isolating workload schemas and deterministic financial math (`src/domain/costing/baseline.ts`) ensures unit tests run in milliseconds without Next.js runtime coupling and guarantees zero LLM involvement in financial calculations (Phases 0–1).
 2. **Next.js App Router + TypeScript strict mode (`noUncheckedIndexedAccess`):** Chosen so public report pages, dynamic Open Graph metadata/images, and server-only AI/DB route handlers coexist in a single typed codebase without exposing secrets to the client bundle (Phase 0).
-3. _(Pending Phases 1–9: Caching/batch overlap attribution rule, AI budget reservation strategy, Supabase RLS/public report allowlist trade-off, etc.)_
+3. **Zero-dependency theme store + self-hosted `geist` fonts + custom SVG cost chart:** Avoiding `next-themes`, `motion`, and external charting libraries in Phase 1 keeps the landing page bundle lean for mobile Lighthouse targets while preventing build-time network requests and hydration flashes via a tiny synchronous `<script>` and `useSyncExternalStore` (Phase 1).
+4. _(Pending Phases 2–9: Caching/batch overlap attribution rule, AI budget reservation strategy, Supabase RLS/public report allowlist trade-off, etc.)_

@@ -1,21 +1,21 @@
 # TokenTrim Architecture
 
-This document distinguishes between **implemented Phase 0 functionality** and the **proposed target architecture** for Phases 1–10.
+This document distinguishes between **implemented functionality (Phases 0–1)** and the **proposed target architecture** for Phases 2–10.
 
 ## Implementation Status Summary
 
-| Layer                                                                        | Phase 0 Status  | Target Phase | Notes                                                                                             |
-| ---------------------------------------------------------------------------- | --------------- | ------------ | ------------------------------------------------------------------------------------------------- |
-| Next.js App Router + TypeScript + Tailwind + ESLint + Prettier + Vitest + CI | **Implemented** | Phase 0      | `next@16.5.2`, `react@19.3.1`, `zod@4.6.7`, `vitest@5.1.2`                                        |
-| Workload domain constants, types & Zod validation (`src/domain/workloads`)   | **Implemented** | Phase 0      | Strict bounds, 7 canonical provider IDs, 6 task types, 3 quality tiers, field provenance tracking |
-| Minimal accessible development page (`src/app/page.tsx`)                     | **Implemented** | Phase 0      | Replaced default starter; final branding and landing page deferred to Phase 1                     |
-| Brand SVG, full design tokens & landing page                                 | Proposed        | Phase 1      | Light/dark themes, interactive hero preview                                                       |
-| Multi-workload UI & versioned `localStorage` persistence                     | Proposed        | Phase 2      | `/optimizer` workspace                                                                            |
-| Verified pricing catalogue & deterministic cost engine                       | Proposed        | Phase 3      | Decimal/scaled-integer math, non-double-counting lever attribution                                |
-| Server-side Gemini structured intake & `$5/day` atomic budget lock           | Proposed        | Phase 4      | Prompt injection guards, timeouts, manual fallback                                                |
-| Results dashboard, simulator & explainability drawer                         | Proposed        | Phase 5      | `/results`, waterfall breakdown, scenario modes                                                   |
-| Supabase schema, RLS, lead capture & Resend transactional email              | Proposed        | Phase 6      | Separate public report snapshots vs private lead contact table                                    |
-| Public shareable report & dynamic Open Graph / Twitter image                 | Proposed        | Phase 7      | `/report/[publicId]` with allowlisted public fields only                                          |
+| Layer                                                                         | Status          | Phase   | Notes                                                                                             |
+| ----------------------------------------------------------------------------- | --------------- | ------- | ------------------------------------------------------------------------------------------------- |
+| Next.js App Router + TypeScript + Tailwind + ESLint + Prettier + Vitest + CI  | **Implemented** | Phase 0 | `next@16.5.2`, `react@19.3.1`, `zod@4.6.7`, `vitest@5.1.2`                                        |
+| Workload domain constants, types & Zod validation (`src/domain/workloads`)    | **Implemented** | Phase 0 | Strict bounds, 7 canonical provider IDs, 6 task types, 3 quality tiers, field provenance tracking |
+| Brand SVG, SVG favicon, dark/light design tokens, theme toggle & landing page | **Implemented** | Phase 1 | Custom SVG symbol & cost chart, 5-lever interactive tabs, FAQ, baseline starter                   |
+| Pure baseline cost helper (`src/domain/costing/baseline.ts`)                  | **Implemented** | Phase 1 | Scaled integer (micro-USD) baseline helper behind reusable interface for Phase 3                  |
+| Multi-workload UI & versioned `localStorage` persistence                      | Proposed        | Phase 2 | `/optimizer` workspace                                                                            |
+| Verified pricing catalogue & deterministic cost engine                        | Proposed        | Phase 3 | Decimal/scaled-integer math, non-double-counting lever attribution                                |
+| Server-side Gemini structured intake & `$5/day` atomic budget lock            | Proposed        | Phase 4 | Prompt injection guards, timeouts, manual fallback                                                |
+| Results dashboard, simulator & explainability drawer                          | Proposed        | Phase 5 | `/results`, waterfall breakdown, scenario modes                                                   |
+| Supabase schema, RLS, lead capture & Resend transactional email               | Proposed        | Phase 6 | Separate public report snapshots vs private lead contact table                                    |
+| Public shareable report & dynamic Open Graph / Twitter image                  | Proposed        | Phase 7 | `/report/[publicId]` with allowlisted public fields only                                          |
 
 ---
 
